@@ -1,0 +1,324 @@
+title,imdb_id,release_date,genre,rt_score
+Black Panther,tt1825683,2018-02-16,"Action, Adventure, Sci-Fi",96.0
+Avengers: Infinity War,tt4154756,2018-04-27,"Action, Adventure, Sci-Fi",85.0
+Incredibles 2,tt3606756,2018-06-15,"Animation, Action, Adventure",93.0
+Jurassic World: Fallen Kingdom,tt4881806,2018-06-22,"Action, Adventure, Sci-Fi",47.0
+Deadpool 2,tt5463162,2018-05-18,"Action, Adventure, Comedy",83.0
+The Grinch,tt2709692,2018-11-09,"Animation, Comedy, Family",60.0
+Jumanji: Welcome to the Jungle,tt2283362,2017-12-20,"Action, Adventure, Comedy",76.0
+Mission: Impossible - Fallout,tt4912910,2018-07-27,"Action, Adventure, Thriller",98.0
+Ant-Man and the Wasp,tt5095030,2018-07-06,"Action, Adventure, Comedy",87.0
+Solo: A Star Wars Story,tt3778644,2018-05-25,"Action, Adventure, Sci-Fi",69.0
+Venom,tt1270797,2018-10-05,"Action, Adventure, Sci-Fi",31.0
+A Star Is Born,tt1517451,2018-10-05,"Drama, Music, Romance",90.0
+Aquaman,tt1477834,2018-12-21,"Action, Adventure, Fantasy",65.0
+Bohemian Rhapsody,tt1727824,2018-11-02,"Biography, Drama, Music",60.0
+A Quiet Place,tt6644200,2018-04-06,"Drama, Horror, Sci-Fi",96.0
+Ralph Breaks the Internet,tt5848272,2018-11-21,"Animation, Adventure, Comedy",88.0
+Crazy Rich Asians,tt3104988,2018-08-15,"Comedy, Drama, Romance",91.0
+Hotel Transylvania 3: Summer Vacation,tt5220122,2018-07-13,"Animation, Adventure, Comedy",63.0
+Halloween,tt1502407,2018-10-19,"Crime, Drama, Horror",79.0
+Fantastic Beasts: The Crimes of Grindelwald,tt4123430,2018-11-16,"Adventure, Family, Fantasy",36.0
+The Meg,tt4779682,2018-08-10,"Action, Adventure, Horror",47.0
+Ocean's Eight,tt5164214,2018-06-08,"Comedy, Crime, Thriller",69.0
+Ready Player One,tt1677720,2018-03-29,"Action, Adventure, Sci-Fi",71.0
+Mamma Mia! Here We Go Again,tt6911608,2018-07-20,"Comedy, Musical, Romance",80.0
+The Nun,tt5814060,2018-09-07,"Horror, Mystery, Thriller",24.0
+Creed II,tt6343314,2018-11-21,"Action, Drama, Sport",83.0
+Spider-Man: Into the Spider-Verse,tt4633694,2018-12-14,"Animation, Action, Adventure",97.0
+Mary Poppins Returns,tt5028340,2018-12-19,"Adventure, Comedy, Family",79.0
+Star Wars: Episode VIII - The Last Jedi,tt2527336,2017-12-15,"Action, Adventure, Fantasy",91.0
+The Equalizer 2,tt3766354,2018-07-20,"Action, Crime, Mystery",52.0
+Rampage,tt2231461,2018-04-13,"Action, Adventure, Sci-Fi",51.0
+A Wrinkle in Time,tt1620680,2018-03-09,"Adventure, Drama, Family",43.0
+Fifty Shades Freed,tt4477536,2018-02-09,"Drama, Mystery, Romance",11.0
+Christopher Robin,tt4575576,2018-08-03,"Adventure, Comedy, Drama",72.0
+I Can Only Imagine,tt6450186,2018-03-16,"Biography, Drama, Family",69.0
+Smallfoot,tt6182908,2018-09-28,"Animation, Adventure, Comedy",76.0
+The Post,tt6294822,2018-01-12,"Biography, Drama, History",88.0
+Night School,tt6781982,2018-09-28,Comedy,27.0
+Bumblebee,tt4701182,2018-12-21,"Action, Adventure, Sci-Fi",91.0
+The First Purge,tt6133466,2018-07-04,"Action, Horror, Sci-Fi",55.0
+Game Night,tt2704998,2018-02-23,"Action, Adventure, Comedy",85.0
+Book Club,tt6857166,2018-05-18,"Comedy, Drama, Romance",55.0
+The House with a Clock in Its Walls,tt2119543,2018-09-21,"Comedy, Family, Fantasy",65.0
+Skyscraper,tt5758778,2018-07-13,"Action, Adventure, Thriller",48.0
+Insidious: The Last Key,tt5726086,2018-01-05,"Horror, Mystery, Thriller",34.0
+Instant Family,tt7401588,2018-11-16,"Comedy, Drama",82.0
+The Mule,tt7959026,2018-12-14,"Crime, Drama, Thriller",69.0
+Blockers,tt2531344,2018-04-06,"Comedy, Drama",84.0
+Pacific Rim: Uprising,tt2557478,2018-03-23,"Action, Adventure, Sci-Fi",41.0
+Tomb Raider,tt1365519,2018-03-16,"Action, Adventure, Fantasy",52.0
+Maze Runner: The Death Cure,tt4500922,2018-01-26,"Action, Adventure, Sci-Fi",43.0
+Tag,tt2854926,2018-06-15,"Action, Comedy",55.0
+The Nutcracker and the Four Realms,tt5523010,2018-11-02,"Adventure, Family, Fantasy",32.0
+A Simple Favor,tt7040874,2018-09-14,"Comedy, Crime, Mystery",84.0
+Life of the Party,tt5619332,2018-05-11,Comedy,38.0
+The Predator,tt3829266,2018-09-14,"Action, Adventure, Sci-Fi",34.0
+Overboard,tt1563742,2018-05-04,"Comedy, Romance",24.0
+Sicario: Day of the Soldado,tt5052474,2018-06-29,"Action, Crime, Drama",62.0
+Avengers: Endgame,tt4154796,2019-04-26,"Action, Adventure, Sci-Fi",94.0
+The Lion King,tt6105098,2019-07-19,"Animation, Adventure, Drama",52.0
+Toy Story 4,tt1979376,2019-06-21,"Animation, Adventure, Comedy",96.0
+Frozen II,tt4520988,2019-11-22,"Animation, Adventure, Comedy",77.0
+Captain Marvel,tt4154664,2019-03-08,"Action, Adventure, Sci-Fi",79.0
+Star Wars: Episode IX - The Rise of Skywalker,tt2527338,2019-12-20,"Action, Adventure, Fantasy",51.0
+Spider-Man: Far from Home,tt6320628,2019-07-02,"Action, Adventure, Comedy",91.0
+Aladdin,tt6139732,2019-05-24,"Adventure, Comedy, Family",57.0
+Joker,tt7286456,2019-10-04,Drama,68.0
+It: Chapter Two,tt7349950,2019-09-06,"Drama, Fantasy, Horror",62.0
+Jumanji: The Next Level,tt7975244,2019-12-13,"Action, Adventure, Comedy",71.0
+Us,tt6857112,2019-03-22,"Horror, Mystery, Thriller",93.0
+Fast & Furious Presents: Hobbs & Shaw,tt6806448,2019-08-02,"Action, Adventure, Comedy",67.0
+John Wick: Chapter 3 - Parabellum,tt6146586,2019-05-17,"Action, Crime, Thriller",89.0
+How to Train Your Dragon: The Hidden World,tt2386490,2019-02-22,"Animation, Action, Adventure",90.0
+The Secret Life of Pets 2,tt5113040,2019-06-07,"Animation, Adventure, Comedy",60.0
+Pokémon: Detective Pikachu,tt5884052,2019-05-10,"Adventure, Comedy, Family",68.0
+Once Upon a Time in... Hollywood,tt7131622,2019-07-26,"Comedy, Drama",86.0
+Shazam!,tt0448115,2019-04-05,"Action, Adventure, Comedy",90.0
+Knives Out,tt8946378,2019-11-27,"Comedy, Crime, Drama",97.0
+Dumbo,tt3861390,2019-03-29,"Adventure, Family, Fantasy",46.0
+Maleficent: Mistress of Evil,tt4777008,2019-10-18,"Adventure, Drama, Family",40.0
+Glass,tt6823368,2019-01-18,"Drama, Fantasy, Horror",37.0
+Godzilla: King of the Monsters,tt3741700,2019-05-31,"Action, Adventure, Fantasy",42.0
+Ford v Ferrari,tt1950186,2019-11-15,"Action, Biography, Drama",92.0
+The Lego Movie 2: The Second Part,tt3513498,2019-02-08,"Animation, Adventure, Comedy",84.0
+Hustlers,tt5503686,2019-09-13,"Comedy, Crime, Drama",88.0
+The Addams Family,tt1620981,2019-10-11,"Animation, Comedy, Family",46.0
+Downton Abbey,tt6398184,2019-09-20,"Drama, Romance",85.0
+Alita: Battle Angel,tt0437086,2019-02-14,"Action, Adventure, Sci-Fi",61.0
+Good Boys,tt6977338,2019-08-16,"Adventure, Comedy",37.0
+Men in Black: International,tt2283336,2019-06-14,"Action, Adventure, Comedy",23.0
+Annabelle Comes Home,tt8350360,2019-06-26,"Horror, Mystery, Thriller",64.0
+Yesterday,tt8079248,2019-06-28,"Comedy, Fantasy, Music",64.0
+A Madea Family Funeral,tt7054636,2019-03-01,"Comedy, Drama",11.0
+Zombieland: Double Tap,tt1560220,2019-10-18,"Action, Comedy, Horror",68.0
+Angel Has Fallen,tt6189022,2019-08-23,"Action, Thriller",38.0
+Scary Stories to Tell in the Dark,tt3387520,2019-08-09,"Adventure, Horror, Mystery",78.0
+X-Men: Dark Phoenix,tt6565702,2019-06-07,"Action, Adventure, Sci-Fi",22.0
+Terminator: Dark Fate,tt6450804,2019-11-01,"Action, Adventure, Sci-Fi",70.0
+Abominable,tt6324278,2019-09-27,"Animation, Adventure, Comedy",83.0
+Dora and the Lost City of Gold,tt7547410,2019-08-09,"Action, Adventure, Comedy",85.0
+Escape Room,tt5886046,2019-01-04,"Action, Adventure, Horror",51.0
+Midway,tt6924650,2019-11-08,"Action, Drama, History",42.0
+The Curse of La Llorona,tt4913966,2019-04-19,"Horror, Mystery, Thriller",26.0
+Pet Sematary,tt0837563,2019-04-05,"Horror, Mystery, Thriller",58.0
+What Men Want,tt7634968,2019-02-08,"Comedy, Fantasy, Romance",41.0
+Ad Astra,tt2935510,2019-09-20,"Adventure, Drama, Mystery",83.0
+Isn't It Romantic,tt2452244,2019-02-13,"Comedy, Fantasy, Musical",70.0
+Gemini Man,tt1025100,2019-10-11,"Action, Sci-Fi, Thriller",26.0
+Ma,tt7958736,2019-05-31,"Horror, Mystery, Thriller",55.0
+Five Feet Apart,tt6472976,2019-03-15,"Drama, Romance",53.0
+Spider-Man: No Way Home,tt10872600,2021-12-17,"Action, Adventure, Fantasy",93.0
+Shang-Chi and the Legend of the Ten Rings,tt9376612,2021-09-03,"Action, Adventure, Fantasy",92.0
+Venom: Let There Be Carnage,tt7097896,2021-10-01,"Action, Adventure, Crime",58.0
+Black Widow,tt3480822,2021-07-09,"Action, Adventure, Sci-Fi",79.0
+F9: The Fast Saga,tt5433138,2021-06-25,"Action, Crime, Thriller",59.0
+Eternals,tt9032400,2021-11-05,"Action, Adventure, Fantasy",48.0
+No Time to Die,tt2382320,2021-10-08,"Action, Adventure, Thriller",83.0
+A Quiet Place Part II,tt8332922,2021-05-28,"Drama, Horror, Sci-Fi",91.0
+Ghostbusters: Afterlife,tt4513678,2021-11-19,"Adventure, Comedy, Fantasy",63.0
+Free Guy,tt6264654,2021-08-13,"Action, Adventure, Comedy",80.0
+Jungle Cruise,tt0870154,2021-07-30,"Action, Adventure, Comedy",62.0
+Godzilla vs. Kong,tt5034838,2021-03-31,"Action, Sci-Fi, Thriller",75.0
+Dune,tt1160419,2021-10-22,"Action, Adventure, Drama",83.0
+Halloween Kills,tt10665338,2021-10-15,"Action, Drama, Horror",38.0
+Cruella,tt3228774,2021-05-28,"Adventure, Comedy, Crime",75.0
+Sing 2,tt6467266,2021-12-22,"Animation, Adventure, Comedy",72.0
+Space Jam: A New Legacy,tt3554046,2021-07-15,"Animation, Adventure, Comedy",25.0
+The Conjuring: The Devil Made Me Do It,tt7069210,2021-06-04,"Horror, Mystery, Thriller",56.0
+Candyman,tt9347730,2021-08-27,"Horror, Thriller",83.0
+The Addams Family 2,tt11125620,2021-10-01,"Animation, Adventure, Comedy",28.0
+Raya and the Last Dragon,tt5109280,2021-03-05,"Animation, Action, Adventure",93.0
+Clifford the Big Red Dog,tt2397461,2021-11-10,"Animation, Adventure, Comedy",58.0
+House of Gucci,tt11214590,2021-11-24,"Biography, Crime, Drama",62.0
+Old,tt10954652,2021-07-23,"Drama, Mystery, Thriller",50.0
+Tom & Jerry,tt1361336,2021-02-26,"Animation, Adventure, Comedy",29.0
+The Forever Purge,tt10327252,2021-07-02,"Action, Crime, Drama",48.0
+Peter Rabbit 2: The Runaway,tt8376234,2021-06-11,"Animation, Adventure, Comedy",68.0
+PAW Patrol: The Movie,tt11832046,2021-08-20,"Animation, Action, Adventure",82.0
+Hitman's Wife's Bodyguard,tt8385148,2021-06-16,"Action, Comedy, Crime",25.0
+Mortal Kombat,tt0293429,2021-04-23,"Action, Adventure, Fantasy",55.0
+Snake Eyes,tt8404256,2021-07-23,"Action, Adventure, Crime",35.0
+West Side Story,tt3581652,2021-12-10,"Crime, Drama, Musical",91.0
+The Matrix Resurrections,tt10838180,2021-12-22,"Action, Sci-Fi",63.0
+Wrath of Man,tt11083552,2021-05-07,"Action, Crime, Thriller",68.0
+Nobody,tt7888964,2021-03-26,"Action, Crime, Drama",83.0
+The Croods: A New Age,tt2850386,2020-11-25,"Animation, Adventure, Comedy",76.0
+Escape Room: Tournament of Champions,tt9844522,2021-07-16,"Action, Adventure, Horror",51.0
+Respect,tt2452150,2021-08-13,"Biography, Drama, Music",68.0
+Spiral,tt10342730,2021-05-14,"Horror, Mystery, Thriller",39.0
+Spirit Untamed,tt11084896,2021-06-04,"Animation, Adventure, Comedy",48.0
+The Green Knight,tt9243804,2021-07-30,"Adventure, Drama, Fantasy",88.0
+Resident Evil: Welcome to Raccoon City,tt6920084,2021-11-24,"Action, Horror, Sci-Fi",30.0
+The King's Man,tt6856242,2021-12-22,"Action, Adventure, Thriller",41.0
+The French Dispatch,tt8847712,2021-10-22,"Comedy, Drama, Romance",75.0
+The Marksman,tt6902332,2021-01-15,"Action, Drama, Thriller",38.0
+The Unholy,tt9419056,2021-04-02,"Drama, Horror, Mystery",27.0
+The Little Things,tt10016180,2021-01-29,"Crime, Mystery, Thriller",44.0
+Dear Evan Hansen,tt9357050,2021-09-24,"Drama, Musical",28.0
+King Richard,tt9620288,2021-11-19,"Biography, Drama, Sport",90.0
+Stillwater,tt10696896,2021-07-30,"Crime, Drama, Mystery",75.0
+Malignant,tt3811906,2021-09-10,"Crime, Drama, Horror",77.0
+Top Gun: Maverick,tt1745960,2022-05-27,"Action, Drama",96.0
+Black Panther: Wakanda Forever,tt9114286,2022-11-11,"Action, Adventure, Drama",84.0
+Doctor Strange in the Multiverse of Madness,tt9419884,2022-05-06,"Action, Adventure, Fantasy",73.0
+Avatar: The Way of Water,tt1630029,2022-12-16,"Action, Adventure, Fantasy",76.0
+Jurassic World: Dominion,tt8041270,2022-06-10,"Action, Adventure, Sci-Fi",28.0
+Minions: The Rise of Gru,tt5113044,2022-07-01,"Animation, Adventure, Comedy",70.0
+The Batman,tt1877830,2022-03-04,"Action, Crime, Mystery",85.0
+Thor: Love and Thunder,tt10648342,2022-07-08,"Action, Adventure, Comedy",64.0
+Sonic the Hedgehog 2,tt12412888,2022-04-08,"Action, Adventure, Comedy",69.0
+Black Adam,tt6443346,2022-10-21,"Action, Adventure, Fantasy",39.0
+Elvis,tt3704428,2022-06-24,"Biography, Drama, Music",77.0
+Nope,tt10954984,2022-07-22,"Horror, Mystery, Sci-Fi",83.0
+Lightyear,tt10298810,2022-06-17,"Animation, Action, Adventure",74.0
+Smile,tt15474916,2022-09-30,"Horror, Mystery, Thriller",79.0
+The Lost City,tt13320622,2022-03-25,"Action, Adventure, Comedy",78.0
+Bullet Train,tt12593682,2022-08-05,"Action, Comedy, Thriller",53.0
+The Bad Guys,tt8115900,2022-04-22,"Animation, Adventure, Comedy",87.0
+Fantastic Beasts: The Secrets of Dumbledore,tt4123432,2022-04-15,"Adventure, Fantasy",46.0
+DC League of Super-Pets,tt8912936,2022-07-29,"Animation, Action, Adventure",72.0
+Where the Crawdads Sing,tt9411972,2022-07-15,"Drama, Mystery, Romance",34.0
+The Black Phone,tt7144666,2022-06-24,"Horror, Mystery, Thriller",81.0
+Scream,tt11245972,2022-01-14,"Horror, Mystery, Thriller",76.0
+Morbius,tt5108870,2022-04-01,"Action, Adventure, Horror",15.0
+Everything Everywhere All at Once,tt6710474,2022-04-08,"Action, Adventure, Comedy",93.0
+Ticket to Paradise,tt14109724,2022-10-21,"Comedy, Drama, Romance",57.0
+The Woman King,tt8093700,2022-09-16,"Action, Drama, History",94.0
+Halloween Ends,tt10665342,2022-10-14,"Horror, Mystery, Romance",40.0
+Dog,tt11252248,2022-02-18,"Comedy, Drama",77.0
+Jackass Forever,tt11466222,2022-02-04,"Documentary, Comedy",86.0
+Violent Night,tt12003946,2022-12-02,"Action, Comedy, Thriller",74.0
+"Lyle, Lyle, Crocodile",tt14668630,2022-10-07,"Animation, Adventure, Comedy",72.0
+Death on the Nile,tt7657566,2022-02-11,"Crime, Drama, Mystery",62.0
+Don't Worry Darling,tt10731256,2022-09-23,"Drama, Mystery, Thriller",38.0
+Downton Abbey: A New Era,tt11703710,2022-05-20,"Drama, Romance",87.0
+Barbarian,tt15791034,2022-09-09,"Horror, Mystery, Thriller",92.0
+Dragon Ball Super: Super Hero,tt14614892,2022-08-18,"Animation, Action, Adventure",95.0
+Strange World,tt10298840,2022-11-23,"Animation, Action, Adventure",72.0
+The Menu,tt9764362,2022-11-18,"Comedy, Horror, Thriller",88.0
+Jujutsu Kaisen 0,tt14331144,2022-03-18,"Animation, Action, Fantasy",96.0
+The Northman,tt11138512,2022-04-22,"Action, Adventure, Drama",90.0
+The Bob's Burgers Movie,tt7466442,2022-05-27,"Animation, Adventure, Comedy",87.0
+Beast,tt13223398,2022-08-19,"Action, Adventure, Drama",69.0
+The Invitation,tt12873562,2022-08-26,"Horror, Thriller",32.0
+Ambulance,tt4998632,2022-04-08,"Action, Adventure, Crime",68.0
+Marry Me,tt10223460,2022-02-11,"Comedy, Drama, Music",61.0
+Father Stu,tt14439896,2022-04-15,"Biography, Drama, Sport",41.0
+The Unbearable Weight of Massive Talent,tt11291274,2022-04-22,"Action, Comedy, Crime",87.0
+Devotion,tt7693316,2022-11-23,"Action, Adventure, Biography",81.0
+Prey for the Devil,tt9271672,2022-10-28,"Horror, Mystery, Thriller",15.0
+Moonfall,tt5834426,2022-02-04,"Action, Adventure, Sci-Fi",35.0
+Paws of Fury: The Legend of Hank,tt4428398,2022-07-15,"Animation, Action, Adventure",56.0
+Amsterdam,tt10304142,2022-10-07,"Comedy, Drama, History",32.0
+The 355,tt8356942,2022-01-07,"Action, Thriller",24.0
+Barbie,tt1517268,2023-07-21,"Adventure, Comedy, Fantasy",88.0
+The Super Mario Bros. Movie,tt6718170,2023-04-05,"Animation, Adventure, Comedy",58.0
+Spider-Man: Across the Spider-Verse,tt9362722,2023-06-02,"Animation, Action, Adventure",95.0
+Guardians of the Galaxy Vol. 3,tt6791350,2023-05-05,"Action, Adventure, Comedy",82.0
+Oppenheimer,tt15398776,2023-07-21,"Biography, Drama, History",93.0
+The Little Mermaid,tt5971474,2023-05-26,"Adventure, Family, Fantasy",67.0
+Ant-Man and the Wasp: Quantumania,tt10954600,2023-02-17,"Action, Adventure, Comedy",46.0
+John Wick: Chapter 4,tt10366206,2023-03-24,"Action, Crime, Thriller",94.0
+Sound of Freedom,tt7599146,2023-07-04,"Biography, Crime, Drama",57.0
+Indiana Jones and the Dial of Destiny,tt1462764,2023-06-30,"Action, Adventure, Sci-Fi",71.0
+Mission: Impossible - Dead Reckoning Part One,tt9603212,2023-07-12,"Action, Adventure, Thriller",96.0
+The Hunger Games: The Ballad of Songbirds & Snakes,tt10545296,2023-11-17,"Action, Adventure, Sci-Fi",64.0
+Transformers: Rise of the Beasts,tt5090568,2023-06-09,"Action, Adventure, Sci-Fi",51.0
+Creed III,tt11145118,2023-03-03,"Action, Drama, Sport",89.0
+Elemental,tt15789038,2023-06-16,"Animation, Adventure, Comedy",73.0
+Fast X,tt5433140,2023-05-19,"Action, Adventure, Crime",56.0
+Five Nights at Freddy's,tt4589218,2023-10-27,"Horror, Mystery, Thriller",33.0
+Wonka,tt6166392,2023-12-15,"Adventure, Comedy, Drama",82.0
+Teenage Mutant Ninja Turtles: Mutant Mayhem,tt8589698,2023-08-02,"Animation, Action, Adventure",95.0
+Scream VI,tt17663992,2023-03-10,"Horror, Mystery, Thriller",77.0
+The Flash,tt0439572,2023-06-16,"Action, Adventure, Fantasy",63.0
+Trolls Band Together,tt14362112,2023-11-17,"Animation, Adventure, Comedy",64.0
+M3GAN,tt8760708,2023-01-06,"Horror, Sci-Fi, Thriller",93.0
+The Equalizer 3,tt17024450,2023-09-01,"Action, Crime, Thriller",76.0
+The Nun II,tt10160976,2023-09-08,"Horror, Mystery, Thriller",51.0
+The Marvels,tt10676048,2023-11-10,"Action, Adventure, Sci-Fi",63.0
+Meg 2: The Trench,tt9224104,2023-08-04,"Action, Adventure, Horror",27.0
+Insidious: The Red Door,tt13405778,2023-07-07,"Horror, Mystery, Thriller",40.0
+Aquaman and the Lost Kingdom,tt9663764,2023-12-22,"Action, Adventure, Fantasy",33.0
+Blue Beetle,tt9362930,2023-08-18,"Action, Adventure, Sci-Fi",78.0
+Haunted Mansion,tt1695843,2023-07-28,"Comedy, Drama, Family",38.0
+Killers of the Flower Moon,tt5537002,2023-10-20,"Crime, Drama, History",93.0
+Evil Dead Rise,tt13345606,2023-04-21,Horror,85.0
+The Exorcist: Believer,tt12921446,2023-10-06,Horror,22.0
+PAW Patrol: The Mighty Movie,tt15837338,2023-09-29,"Animation, Action, Adventure",71.0
+Cocaine Bear,tt14209916,2023-02-24,"Comedy, Crime, Thriller",65.0
+A Man Called Otto,tt7405458,2023-01-13,"Comedy, Drama",70.0
+Wish,tt11304740,2023-11-22,"Animation, Adventure, Comedy",48.0
+Napoleon,tt13287846,2023-11-22,"Action, Adventure, Biography",58.0
+Shazam! Fury of the Gods,tt10151854,2023-03-17,"Action, Adventure, Comedy",49.0
+Migration,tt6495056,2023-12-22,"Animation, Adventure, Comedy",73.0
+Saw X,tt21807222,2023-09-29,"Crime, Drama, Horror",81.0
+Air,tt16419074,2023-04-05,"Drama, Sport",93.0
+Jesus Revolution,tt10098448,2023-02-24,"Biography, Drama, History",54.0
+No Hard Feelings,tt15671028,2023-06-23,"Comedy, Romance",71.0
+Godzilla Minus One,tt23289160,2023-12-01,"Action, Adventure, Drama",99.0
+The Color Purple,tt1200263,2023-12-25,"Drama, Musical",81.0
+The Boogeyman,tt3427252,2023-06-02,"Horror, Mystery, Thriller",60.0
+A Haunting in Venice,tt22687790,2023-09-15,"Crime, Drama, Horror",75.0
+The Creator,tt11858890,2023-09-29,"Action, Adventure, Drama",67.0
+80 for Brady,tt18079362,2023-02-03,"Comedy, Drama, Sport",59.0
+The Boy and the Heron,tt6587046,2023-12-08,"Animation, Adventure, Drama",96.0
+Knock at the Cabin,tt8272064,2023-02-03,"Horror, Mystery, Thriller",67.0
+Renaissance: A Film by Beyoncé,tt29354040,2023-12-01,"Documentary, Music",98.0
+Inside Out 2,tt22022452,2024-06-14,"Animation, Adventure, Comedy",91.0
+Deadpool & Wolverine,tt6263850,2024-07-26,"Action, Adventure, Comedy",77.0
+Wicked,tt1262426,2024-11-22,"Fantasy, Musical, Romance",88.0
+Moana 2,tt13622970,2024-11-27,"Animation, Adventure, Comedy",61.0
+Despicable Me 4,tt7510222,2024-07-03,"Animation, Adventure, Comedy",56.0
+Beetlejuice Beetlejuice,tt2049403,2024-09-06,"Comedy, Fantasy, Horror",76.0
+Dune: Part Two,tt15239678,2024-03-01,"Action, Adventure, Drama",92.0
+Twisters,tt12584954,2024-07-19,"Action, Adventure, Thriller",75.0
+Godzilla X Kong: The New Empire,tt14539740,2024-03-29,"Action, Adventure, Fantasy",54.0
+Kung Fu Panda 4,tt21692408,2024-03-08,"Animation, Action, Adventure",71.0
+Bad Boys: Ride or Die,tt4919268,2024-06-07,"Action, Adventure, Comedy",65.0
+Kingdom of the Planet of the Apes,tt11389872,2024-05-10,"Action, Adventure, Drama",80.0
+Gladiator II,tt9218128,2024-11-22,"Adventure, Drama",70.0
+Sonic the Hedgehog 3,tt18259086,2024-12-20,"Action, Adventure, Comedy",86.0
+It Ends with Us,tt10655524,2024-08-09,"Drama, Romance",55.0
+The Wild Robot,tt29623480,2024-09-27,"Animation, Adventure, Family",97.0
+Venom: The Last Dance,tt16366836,2024-10-25,"Action, Fantasy, Horror",40.0
+A Quiet Place: Day One,tt13433802,2024-06-28,"Drama, Horror, Sci-Fi",86.0
+Mufasa: The Lion King,tt13186482,2024-12-20,"Animation, Adventure, Drama",56.0
+Ghostbusters: Frozen Empire,tt21235248,2024-03-22,"Action, Adventure, Comedy",41.0
+IF,tt11152168,2024-05-17,"Comedy, Drama, Family",50.0
+Alien: Romulus,tt18412256,2024-08-16,"Horror, Sci-Fi, Thriller",80.0
+Bob Marley: One Love,tt8521778,2024-02-14,"Biography, Drama, Music",43.0
+Red One,tt14948432,2024-11-15,"Action, Adventure, Comedy",29.0
+The Fall Guy,tt1684562,2024-05-03,"Action, Comedy, Drama",81.0
+The Garfield Movie,tt5779228,2024-05-24,"Animation, Adventure, Comedy",36.0
+Longlegs,tt23468450,2024-07-12,"Crime, Horror, Mystery",85.0
+Mean Girls,tt11762114,2024-01-12,"Comedy, Musical",69.0
+Smile 2,tt29268110,2024-10-18,"Horror, Mystery, Thriller",86.0
+Civil War,tt17279496,2024-04-12,"Action, Thriller, War",81.0
+Furiosa: A Mad Max Saga,tt12037194,2024-05-24,"Action, Adventure, Sci-Fi",90.0
+The Beekeeper,tt15314262,2024-01-12,"Action, Crime, Thriller",71.0
+Anyone But You,tt26047818,2023-12-22,"Comedy, Romance",53.0
+Transformers One,tt8864596,2024-09-20,"Animation, Action, Adventure",89.0
+Joker: Folie à Deux,tt11315808,2024-10-04,"Drama, Musical, Thriller",31.0
+Terrifier 3,tt27911000,2024-10-11,Horror,78.0
+Challengers,tt16426418,2024-04-26,"Comedy, Drama, Romance",88.0
+Nosferatu,tt5040012,2024-12-25,"Fantasy, Horror, Mystery",85.0
+Argylle,tt15009428,2024-02-02,"Action, Adventure, Comedy",32.0
+Madame Web,tt11057302,2024-02-14,"Action, Thriller",10.0
+Trap,tt26753003,2024-08-02,"Crime, Music, Mystery",57.0
+The Best Christmas Pageant Ever,tt2347285,2024-11-08,"Adventure, Comedy, Drama",92.0
+Speak No Evil,tt27534307,2024-09-13,"Drama, Horror, Thriller",83.0
+The Strangers: Chapter 1,tt22050754,2024-05-17,Horror,21.0
+Night Swim,tt9682428,2024-01-05,"Horror, Mystery, Thriller",19.0
+Conclave,tt20215234,2024-10-25,"Drama, Thriller",93.0
+The Boys in the Boat,tt1856080,2023-12-25,"Biography, Drama, History",57.0
+The Forge,tt26731216,2024-08-23,"Drama, Family",63.0
+Horizon: An American Saga - Chapter 1,tt17505010,2024-06-28,"Drama, Western",51.0
+A Complete Unknown,tt11563598,2024-12-25,"Biography, Drama, Music",81.0
+Imaginary,tt26658104,2024-03-08,"Horror, Mystery, Thriller",25.0
+Heretic,tt28015403,2024-11-08,"Horror, Thriller",89.0
+Abigail,tt27489557,2024-04-19,"Action, Comedy, Crime",83.0
+Monkey Man,tt9214772,2024-04-05,"Action, Crime, Thriller",89.0
+Arthur the King,tt10720352,2024-03-15,"Adventure, Drama, Sport",71.0
