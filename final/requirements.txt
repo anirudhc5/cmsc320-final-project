@@ -1,0 +1,13 @@
+# Packages used by final.ipynb
+pandas
+matplotlib
+scipy
+requests
+zstandard
+scikit-learn
+
+# HTML parser used by pandas.read_html for Box Office Mojo tables
+lxml
+
+# Run the notebook with a Python kernel
+ipykernel
