@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>final</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>CMSC320 Final Project Tutorial - Movie Ratings</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7803,7 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Predicting-Rotten-Tomatoes-Scores-from-Reddit-Discussions">Predicting Rotten Tomatoes Scores from Reddit Discussions<a class="anchor-link" href="#Predicting-Rotten-Tomatoes-Scores-from-Reddit-Discussions">¶</a></h1><p><strong>Fall 2026 Data Science Project</strong></p>
-<p>Andrew Allen,</p>
+<p>Andrew Allen, Benjamin Williamson, Sujan Poudel, Anirudh Chintaluri, Kanishk Sivanandam</p>
 <p><strong>Contributions:</strong></p>
 <ul>
 <li><p><strong>Andrew Allen:</strong> A, B, D, E, F, G. Did research and came up with the project idea. For the final: expanded to 323 movies, switched the Reddit data to archive files, developed the two models and the chart, and wrote the introduction and data curation sections.</p>
@@ -7812,7 +7812,9 @@ a.anchor-link {
 </li>
 <li><p><strong>Sujan Poudel:</strong> B, C, F, G. Wrote code to get movie data from OMDB API, create movie_features dataframe, and did full analysis for third question. Wrote insights and conclusion section</p>
 </li>
-<li><p><strong>Anirudh Chintaluri:</strong> B, C, G. Wrote code to get a larger set of movies (with more spread-out ratings for better predictability of ML models), wrote one of the conclusions for Checkpoint 2, and took care of GitHub hosting.</p>
+<li><p><strong>Anirudh Chintaluri:</strong> B, C, G. Wrote code to get a larger set of movies (with more spread-out ratings for better predictability of ML models), wrote one of the conclusions for Checkpoint 2, added insight on future directions for this project, and took care of GitHub hosting.</p>
+</li>
+<li><p><strong>Kanishk Sivanandam:</strong> D, E, F, G, H. Implemented the Low/Middle/High classification analysis, evaluated decision tree and random forest classifiers against a baseline and the regression predictions, and created the comparison chart. Wrote the classification discussion and two AI reflections, did general edits, and added requirements.txt for reproducibility.</p>
 </li>
 </ul>
 <p>A: Project idea<br/>
@@ -8833,6 +8835,17 @@ Movies kept: 323
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The Reddit table has one row per post, but the models need one row per movie. We group matched posts by movie, summarize their comments and scores, and join those features to the movie table.</p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9310,6 +9323,192 @@ Random forest average error: 16.20300842490843
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Classification">Classification<a class="anchor-link" href="#Classification">¶</a></h2><p>We also want to know whether pre-release Reddit activity can predict a broad Rotten Tomatoes rating category instead of an exact score. We divide scores into Low (0–59), Middle (60–79), and High (80–100). This is a classification task. We use the same six Reddit features and the same training and test movies as the regression analysis.</p>
+<p>We compare a decision tree and a random forest classifier. A decision tree learns rules based on the Reddit features. A random forest combines predictions from many trees. Comparing them lets us see whether combining trees improves category predictions. As a baseline, we always predict the most common category in the training data. We also convert the random forest regression predictions into categories to see whether training a separate classifier helps. We evaluate the predictions with accuracy, which measures how many categories are correct, and macro F1, which considers performance across all three categories.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">confusion_matrix</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rating_band</span><span class="p">(</span><span class="n">score</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Low"</span>
+    <span class="k">elif</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">80</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Middle"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"High"</span>
+
+<span class="n">rating_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Low"</span><span class="p">,</span> <span class="s2">"Middle"</span><span class="p">,</span> <span class="s2">"High"</span><span class="p">]</span>
+<span class="n">y_train_band</span> <span class="o">=</span> <span class="n">y_train</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">rating_band</span><span class="p">)</span>
+<span class="n">y_test_band</span> <span class="o">=</span> <span class="n">y_test</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">rating_band</span><span class="p">)</span>
+
+<span class="c1"># baseline: guess the most common training category for every test movie</span>
+<span class="n">most_common_band</span> <span class="o">=</span> <span class="n">y_train_band</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+<span class="n">baseline_band_pred</span> <span class="o">=</span> <span class="p">[</span><span class="n">most_common_band</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_test_band</span><span class="p">)</span>
+
+<span class="n">tree_classifier</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">tree_classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train_band</span><span class="p">)</span>
+<span class="n">tree_class_pred</span> <span class="o">=</span> <span class="n">tree_classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="n">forest_classifier</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">forest_classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train_band</span><span class="p">)</span>
+<span class="n">forest_class_pred</span> <span class="o">=</span> <span class="n">forest_classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="c1"># Convert the existing regression predictions into categories.</span>
+<span class="n">regression_band_pred</span> <span class="o">=</span> <span class="p">[</span><span class="n">rating_band</span><span class="p">(</span><span class="n">score</span><span class="p">)</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">forest_pred</span><span class="p">]</span>
+
+<span class="n">classification_predictions</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Most common band"</span><span class="p">:</span> <span class="n">baseline_band_pred</span><span class="p">,</span>
+    <span class="s2">"Decision tree"</span><span class="p">:</span> <span class="n">tree_class_pred</span><span class="p">,</span>
+    <span class="s2">"Random forest classifier"</span><span class="p">:</span> <span class="n">forest_class_pred</span><span class="p">,</span>
+    <span class="s2">"Regression to band"</span><span class="p">:</span> <span class="n">regression_band_pred</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">accuracy_results</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">f1_results</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Test movies:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_test_band</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">prediction</span> <span class="ow">in</span> <span class="n">classification_predictions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">accuracy_results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test_band</span><span class="p">,</span> <span class="n">prediction</span><span class="p">)</span>
+    <span class="n">f1_results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span>
+        <span class="n">y_test_band</span><span class="p">,</span> <span class="n">prediction</span><span class="p">,</span> <span class="n">average</span><span class="o">=</span><span class="s2">"macro"</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> accuracy: </span><span class="si">{</span><span class="n">accuracy_results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> macro F1: </span><span class="si">{</span><span class="n">f1_results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"Decision tree training accuracy:"</span><span class="p">,</span>
+    <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_train_band</span><span class="p">,</span> <span class="n">tree_classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_train</span><span class="p">)),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"Random forest training accuracy:"</span><span class="p">,</span>
+    <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_train_band</span><span class="p">,</span> <span class="n">forest_classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_train</span><span class="p">)),</span>
+<span class="p">)</span>
+
+<span class="c1"># Rows are actual categories, columns are predicted categories.</span>
+<span class="n">forest_confusion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="n">confusion_matrix</span><span class="p">(</span>
+        <span class="n">y_test_band</span><span class="p">,</span> <span class="n">forest_class_pred</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">rating_labels</span>
+    <span class="p">),</span>
+    <span class="n">index</span><span class="o">=</span><span class="n">rating_labels</span><span class="p">,</span>
+    <span class="n">columns</span><span class="o">=</span><span class="n">rating_labels</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">forest_confusion</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Actual category"</span>
+<span class="n">forest_confusion</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"Predicted category"</span>
+<span class="n">display</span><span class="p">(</span><span class="n">forest_confusion</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Test movies: 65
+Most common band accuracy: 0.323
+Most common band macro F1: 0.163
+Decision tree accuracy: 0.415
+Decision tree macro F1: 0.394
+Random forest classifier accuracy: 0.431
+Random forest classifier macro F1: 0.417
+Regression to band accuracy: 0.400
+Regression to band macro F1: 0.319
+Decision tree training accuracy: 0.5581395348837209
+Random forest training accuracy: 0.9922480620155039
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>Predicted category</th>
+<th>Low</th>
+<th>Middle</th>
+<th>High</th>
+</tr>
+<tr>
+<th>Actual category</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Low</th>
+<td>11</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr>
+<th>Middle</th>
+<td>9</td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr>
+<th>High</th>
+<td>6</td>
+<td>4</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The random forest classifier correctly categorized 28 of 65 test movies (43.1%), compared with 21 of 65 (32.3%) for the most common category baseline. The decision tree correctly categorized 27 movies (41.5%). Converting the existing regression predictions into categories correctly categorized 26 movies (40.0%), so the separate classifier improved on that approach by only two movies. The random forest classifier had the highest macro F1 at 0.417, but its confusion matrix shows that it correctly identified only 5 of 22 Middle movies.</p>
+<p>The random forest's training accuracy was 99.2%, much higher than its 43.1% test accuracy, which suggests overfitting. Predicting broad categories gave a small improvement over the baseline, but the results are still too weak to rely on for individual movies.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Visualization">Visualization<a class="anchor-link" href="#Visualization">¶</a></h1><p>In this plot, each point is a movie from our test set. The x-axis is its actual Rotten Tomatoes score, and the y-axis is the score predicted by a model. Each color is a different model. The dashed line represents a perfect prediction, so points that are closer to this line are better. The dotted line is the baseline that always predicts the average score.</p>
 </div>
 </div>
@@ -9368,6 +9567,78 @@ Random forest average error: 16.20300842490843
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Classification-Results">Classification Results<a class="anchor-link" href="#Classification-Results">¶</a></h2><p>The following chart compares accuracy and macro F1 for the four category-prediction methods on the same 65 test movies. Higher values indicate better performance.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">methods</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">accuracy_results</span><span class="p">)</span>
+<span class="n">positions</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">methods</span><span class="p">)))</span>
+<span class="n">bar_width</span> <span class="o">=</span> <span class="mf">0.4</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">position</span> <span class="o">-</span> <span class="n">bar_width</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">],</span>
+    <span class="p">[</span><span class="n">accuracy_results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">],</span>
+    <span class="n">width</span><span class="o">=</span><span class="n">bar_width</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Accuracy"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">position</span> <span class="o">+</span> <span class="n">bar_width</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">],</span>
+    <span class="p">[</span><span class="n">f1_results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">methods</span><span class="p">],</span>
+    <span class="n">width</span><span class="o">=</span><span class="n">bar_width</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"Macro F1"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">methods</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Prediction method"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Score (0 to 1)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Rating Category Predictions on Test Movies"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3oAAAHqCAYAAABSqjwSAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAPYQAAD2EBqD+naQAAau9JREFUeJzt3QmcjfX////X2PddshMqZIlUQoRQoiKKRKG0UalPlhaJotJKKim0UipLu6XFkpC1su9kly075397vr+/6/zPGTNjZszMOXN53G+3Kec61znnOut1va7X6/16xwQCgYABAAAAAHwjQ6Q3AAAAAACQsgj0AAAAAMBnCPQAAAAAwGcI9AAAAADAZwj0AAAAAMBnCPQAAAAAwGcI9AAAAADAZwj0AAAAAMBnCPQAAAAAwGcI9ACcc06cOGExMTH2zDPPRHpTkM49/PDDli1btrBlt9xyi1188cUp+jipcZ/wJ/2u6fdNv3MAzm0EegAi7t5773UHJt5flixZrEyZMnbffffZjh07knWfBw8edPc1cOBAi1ZHjx614cOHW/369a1AgQIuYChXrpw1b97cPvvsMzt+/LjvnnNKy5UrV9hnR5dr1apl7777rqU3N9xwg11yySWR3oyoNH78+LD3OaG/5cuXn/Xj9e7d291XYr322mvBx//ll1/iXOeKK65w15coUeKstw8AEoNAD0DU2LlzpwUCAduzZ4+98sor9tFHH1mjRo1S/Mx0pkyZ3ONEMqOnAPaqq66y/v37W/v27e3PP/+0/fv323fffWdVq1a1Dh062MSJEyO2felJ06ZN3fupPx3k6/W75557bPDgwRELSlIi2Ejt+0xPlNH03mPvL2/evO4kSezlkcx85syZ00aPHn3a8mXLltncuXPd9alNv2t6HfQ7B+DcRqAHIOooK9OqVSuX0VMA9NNPP5nfKLhbtWqVzZgxw7p162bFihVzmcwLL7zQBg0a5J5znjx5Ir2Z6Y6yJe+88457PV999dVIbw7OMfrdUlD+33//hS0fNWqUlSxZ0i6//PKIbRuAcw+BHoCoVaFCBff/zZs3hy0vVKhQsEwqc+bMVrp0aevevbvt27fPXa/gMHfu3O7fTz31VHBdZcniG6O3a9cut2zIkCHBrJpKKStWrGhffvnladu2e/duu+uuu1zJpQKyNm3auPs4//zz7c4770zwec2cOdOmTZtmDz74oAvs4lKnTh1r0qRJij1nOXXqlCsx855bvnz57Oabb7YVK1Yk+7npgPbxxx+3smXLukBVAZayaaElt6GvrbKU1apVc+uOGTPGra+SxdhOnjxppUqVCnsNEkuZDJXAahuOHTvmMix6/L///tu95woGM2TIYHv37nXrK9hu1qyZez30utSoUcPGjRt32v2++eab7jOpdWrWrBnvCYj4xtPpcVSWW7BgQXcyo27duvbNN9+461SyqX//9ddfwfcuNCMT332OHTvWlarmyJHDvf/KgOtxQjVu3Nguu+wy27p1q914443usc877zx75JFHTsuW//HHH+79KFKkiFtPr8Xbb7+dqKx6Sm9Lcijredttt7n71GfsoosuspdfftlluDwbNmywO+64w30OsmfPbpUrV3afC5U+i27/wgsvuH8ntSRU37cjR464YC/0s/zhhx9ap06d3OcuLr/++qt7bfR90+un1zH0M6jPnrZh/vz5p932gw8+cNd5r3V8Y/RS4rUBkM4EACDCunXrpiONwM6dO8OWP/roo2751KlT473tgQMH3PVly5YN3HjjjWHLddsBAwacdpvjx4+76/r16xdcpsfWstatWwe6du0aWL9+fWD79u2B22+/PZApU6bA2rVrw25/2WWXBUqUKBGYNm1aYP/+/YEpU6a425533nmBTp06Jfh8n3jiCfdYv/76a6Jfo7N9znLbbbcF8uTJExg9enRg9+7dgXXr1gVuueWWQIECBQIbNmxI8nM7ceJEoF69eoGCBQsGJk2aFNi3b19gxowZgQsuuCBQvnz5wN69e8NeW21rx44d3Wu5bNmywPTp0917kCFDBrctoSZMmOBuM3bs2ARfi5w5cwaaNm0atkzPoVixYoHChQu7y6NGjXL31bZt28DQoUMDu3btCnz66adu+7744otAxowZA/fee6/brn///TcwfPjwQObMmQPvvvtu8D5ffPFFt52DBw92z2flypWBli1bBpo1axbImjVr2OPrtbrooovClo0bN87dXs9fz13v1ezZswPNmzd3r6Po35UrV47zecZ1n6+//rp7Xvo8bdu2zW1/+/bt3ef1hx9+CK7XqFGjwCWXXOLuY9asWe49/eCDD9z2vPTSS8H19Nzz588faNeunfs8HD58OLB48eLA/fffH5g5c2aC70NKb0ti5M2bN1C/fv3g5YULFwZy584duO666wJLly51r/FXX33lntNDDz0UXE+PX6dOncDff/8dOHLkSGD58uXuO6PvhadXr17u+STWq6++6tbXNuhz0aBBg+B1kydPdtetWrXKPf/ixYuH3Vavj14nve563fT6Pfnkk+42el299yZ79uzucxqbXoMKFSoEL+s7pdvqe5Aarw2A9INAD0DUBXo6CPn888/dQXytWrUCJ0+ePON9fPTRR+4+dJB0NoHexRdfHPZ4Cgp0EPbUU08FlylI0LoTJ04Mu9/x48e75WcK9Dp06ODWUzB5NpLynHUwqetCgxfRwXzRokXde5DU5/bZZ5+5ZTpQD/Xbb7+FbYf32pYpUyYY1Hi2bNniXt/evXuHLVfwpgBUB5tJCfQ2b94cuPvuu93jDRw4MCzQu++++8Jue/To0UCRIkXcwXdsOqAuVKiQ+6wcPHgwkCtXrsCtt94ato4CRQUbZwr09Bor6Lz66qsTfC5JCfS0TTpwv/7668PW0+tbrly5sPvR89Pz/+OPP8LW1UF/aIDw888/u/V++eWXQFKkxrYkJ9DTSQd9xg4dOhS23rBhw1wgqe+bvs96/DfffDPB+z6bQO/LL78MxMTEBE9etGrVym2bxBXoVa1a1Z0cCQ3MvM+DXlcFw97vhp5z6PNbvXq1eyydgEgo0EvJ1wZA+kHpJoCoUbhwYVdypLIvlQuqfEkljrHLnVSidP3117v1M2bMGFaiuHr16rPahuuuuy7s8VRmV7RoUVu7dm1wmUr29LjahlAqeUtKp76kONvnPHnyZHeb1q1bhy1XGaLKRL1OgUl5bnpvROWfoa688korXrx48HqPyhZ136FUunnTTTfZe++958osZc2aNfbjjz+655c1a9YzPrcffvghWF6nUliVH7711lvWt2/fsPVatmwZdnnevHm2fft291mLTWV0KjlVKaWaaKh0Lfbt1QzkmmuuOeP26XHUaEjjMlOK7vPAgQNuTFgovb56PbXdem4efYZVhhlK5aLr1693Jb2i107leiqj/Oqrr4JlwZHYlqT6999/XUm0Pqd6DrHfS92vrlc5ssbKqTRTJb2h25VStA363VBpsj5DX3/9tSuFjouuX7JkiftsxW6eonJdva76/EmXLl3ce/LFF18E13n//ffd69yxY8d08doASFsEegCiruumxog9//zzLvgYOnRo2DoLFy50Y380nkrjWg4dOuRuM2HCBHd9UqckiE0HobFp3Iw3nku0ffnz5z/twExBiQ7+z0Tj62Tjxo2J2qaUeM7btm1zt1GgqO3WwaECWv1pPJGeU1Kfm9bVGCv9xabxfDqIDaXgLy7333+/e++9cU0aE6Zt1YFtUrtuasygAj1vyo6EHl+viff43mvivS46yPaeo/faaNxabHEti80brxjf808Ob5v0OsfmLQt9/eP7XOuzo8+Tt863337r3s+2bdu6A3+dbNEUIBpnlpbbklR6jfX+a1tjv5fe2EZtpz4TOjFQvXp1975r+zQOV+PQYjdQSS6NoVVQr7Fz6hysy3GdTPC2KbGvXYMGDax8+fLupIjoPVEwqZMycb2m0fjaAEhbBHoAoo4OMPv06ePOgquxiA7cPZ9++qk7Az1y5Eh3EOJlfNatW5cij52YjJzO1usseexmB5oXLzFZEDX+EDV9SYyUeM5q5qIDTmWmtN06SNR96k8HgV4wkpTnpvdJ9xfXQaCyAXrMUHr8uCgrVqlSJXcgqkYW6lCohh1qGpOSYj++t306IPdeE+918QLHhg0butfEe06xJSbroeBatmzZkkLP5P9e+zNtU+jrn9hMs4IJnWDRZ0AH/fq8PfDAA/bSSy+l+bYkhfceqTFQfO9ljx493Dp6TmoKpOc4e/Zsl00bMGCA636bUtS0SFUAzz77rDtpENfJkOS8dp07d3bvj7Leen/0mTrTCZFoe20ApB0CPQBR67nnnnOlhf/73//ClutMdOyDdnW1C6Xb6ay1ApSUpsBEB0rff/992HJlQ0I72MVH3RYVQKiTng7Y4qKDLJUvptRzbtGihcuYxNVBNLnPTVlG8TKLHpWaqVOqd31iaCqNWbNm2RNPPOGyC4nN5p0NTWCtIEyT0ydEWS0dqKv8NZTmPfz5558T9Tg6WP/kk08SXE9zrCX286o2/SpxVollKL13OlBXt8TEZBvjo+ersj4FwerAqExypLYlMfT61q5d2z2eVwJ8JjphotuoVPHaa68Ne47efHfJ/f249NJLXXdZBUwJdeHV569KlSrusxU7a6oSTb0PoVMy6L70HdfJEGX2lHWLXWad2q8NgPSDQA9A1NJBjKYQ0LixKVOmBAMWnZV+7LHH3EGUxvUo83fBBReE3VYlSmofrgMUTcCekjTOTRknlTfpQF/jaDQeTZk3tS5PDK2rKQA0Pk6ZOrWb10HYypUr3dgyBVwKJFLqOetgsF27di47M2LECPvnn39cJm7x4sXWr1+/4FQTSXluGpOlSd81pktTA2hdBagaW6dt0/QRiaXW8zqofeWVV9w4Im1ralNgrDJRBbGaEkLt55VRVCZGJXfe1A7arieffNIFhMpsKRDVuEhts8YjJuagWUG9xkHpNprOQpnQ3377zb233gG+xqmpnHfRokVnHKumQKR///5u/JfeP2V/1BrfyyRpKoukUuls165dXcCtUmW9n3od9NlMaCxiamxLcug1VoZL0zZoGgKVgeqygii9l9qupUuXunGDyobp8uHDh93nW+MMQ5+j3gvRbZM77YPeR50cUZY0IS+++KLLzuv10ndb2XW9jnpsZQS9aVNEJZoaR6zfDF2vz1NiJkZPydcGQDoS6W4wABDf9AqiaQDUaU4t/0O7TVasWDGQLVs218b/rbfeCnz33XfuPn766afgepq+4NJLLw1kyZLFXaepEs7UdTOuFu/qGqgOeKHUoU4dKPPly+c642maAt2HLt9zzz2JelPVUVJd7+rWretup+3UlAnqXqh2/MeOHUux5yynTp0KvPPOO4HLL7/cdavUdmtddafU65yc56ZOn5oGo1SpUq575vnnnx/o0qVLYOvWrYl6bUOpK6bWu+OOOwKJFdf0CrF5XTc1rUFcfv/998DNN9/sOmPqddPre+edd7oOiqHeeOMN1x1R61SrVs1NO6HW9ImZXsHratmkSRP3edbrqvf966+/Dl6v6Sm0Hbpe26tpH850n/pc1KxZ030u9Fpcc801YZ8Hr9Oj1olNXVH1OHoPvc/j+++/7zo06r32vndvv/22++ycSUpuS3K6bnpdKPXeaXoQTZGhz+VNN93k3itRR111lNV3TB1XtZ36Xj377LOuO6pHz1efR30m1NUyoc9P7K6bCYmr66ZoqhG9XtoevX56jT7++OM470Pbr8fS34oVK067Pq6umyn52gBIP2L0n0gHmwDgB8qQKfvz9NNPuwyHn6TFc+vdu7crFVMmsX79+qnyGAAAnCso3QSAFOK1PfdjkJLaz03nHFUaqRb/V199dao8BgAA55IzF3YDAE6jcUcas6aGFRrrpTGEPXv2dONx0vt4lrR+bhqj9u6777pxSpq/K7XmIgQA4FwSFaWbGqCuQfCaTDehuWA86hyn0h4NFla3KnW2AoC0pEYGKmOcPn26a2yi3y41J1HzhPhaqacXafnc1N1TzSXUZl6NQFS6CQAA0nmgpy5tvXr1ch2j1PlNnfXO1J1K3c7UslsdyxTk6UDkjjvusGHDhqXZdgMAAABANIto6abmhRo7dqzly5fPSpYsmajbaBJlZfQUGKqls9r+ao4iZQN1VhgAAAAAznURbcaiwMybqyYxNK/QuHHjrHPnzsHJTDWRreYx0hxPAAAAAIB01oxl06ZNbgLhSpUqhS2vXLmy/fHHH/He7ujRo+4vNGDUZMIFCxZk0D8AAACAdEGj7g4cOGDFihVz1ZG+CfQU5En+/PnDlmsQv3ddXAYNGuS7Oa0AAAAAnJs2bdpkJUqU8E+glz17dvd/RbGhdNm7Lr5xfWoN7tm3b5+VKlXKvUB58uRJxS0GAAAAgJSh5JZ6m+TOnfuM66arQE/BWebMmW39+vVhyzX3Uvny5eO9XdasWd1fbAryCPQAAAAApCeJmXM2os1YEjvH3pdffun+nSVLFmvatKnr1OnNCrF161Y3LUOLFi0ivKUAAAAAEB0imtFbtWqV/fLLL/bvv/8G59VbvXq11ahRw/3J6NGjbc6cOW6yXtFkuldddZW1bt3addscM2aM1axZ082lBwAAAACIcEZv586dLohbsWKFdenSxQV8urx58+bgOvXq1XNBnUcdN5csWWLVq1e3DRs2WPfu3d2k6SrpBAAAAACYxQS8GshzbBBj3rx5XVMWxugBAADAL06ePGnHjx+P9GYgmZS8ypgxY4rEMemqGQsAAACA0yl3s23bNtu7dy8vTzqXL18+O//88896vm8CPQAAACCd84K88847z3LkyHHWQQIiE6wfOnTIduzY4S4XLVr0rO6PQA8AAABI5+WaXpBXsGDBSG8OzoI3N7iCPb2fCZVxpvvpFQAAAADEzxuTp0we0r8c/+99PNuxlgR6AAAAgA9QrukPMSlUdkugBwAAAAA+Q6AHAAAAIKIOHjxof/75p5s2ACmDZiwAAACAT5Xp/U2aPt76wc2TdbsXXnjBBg4caPfdd58NHz48xbfrXERGDwAAAEBEu4aOHj3aWrdubZ988okdPnw43nU3b94cnH4gsdcfOHDAli1bFrbs2LFjLoN44sQJd1nTGuiypjhQdnH58uX233//ueu1XH8rVqywI0eOJPhcYj++7k+31X3G9tdff6VqBpNADwAAAEDE/PDDDy4QGjVqlOXKlcvGjx9/2jpTpkyx8uXLW6VKlaxq1ap27bXX2vbt2xN1/bRp06xWrVph97d27VqrUqWKm39QFixY4C737t3bSpYs6YLOv//+2wVit912m/tr0aKFm8y8S5cup3XEjO/x1Vjl9ttvt5deeils/dmzZ7vHS80J7gn0AAAAAETMyJEjrUOHDpY7d27r3LmzuxxK2bWWLVtap06dXOCl4KxXr162atWqRF2fFLrN1q1bXbZNwaHmJfQyeitXrnQB4qxZs8LKS8/0+F27dnUZy1OnTgVv8/7771ujRo2sdOnSlloI9AAAAABEhMocv/76a7v77ruDQZECqdAgbcSIEVauXDl78skng1MPNG7c2OrWrZuo65Pi2WeftWzZsp22XCWba9assT179ljDhg1t6tSpwevO9PgKYvU8lVkUlYR+9tlnLqhNTQR6AAAAACJizJgxVrZsWcuQIYPLmu3fv99q1qxp7733XnAdjY2rXr16vPPLnen6pNC2hDp69Kh17NjR8ubNa9dcc40r4fzqq69sy5YtiX78/Pnzu1JQZfHk888/t4wZM9rNN99sqYmumwAAAAAiQgGdGp4ogPJo/JsCQHXhzJQpk8uwqVlKfM50fUwcAZjXhCU2BWChhg4d6sbTrVu3zooVK+aWPf300zZp0qREP74oY9msWTP7999/XcDXvn37ODOHKYmMHgAAAIA0N3PmTDfmTY1QvHFw+tP4OGXSvvnm/6aGqFOnjv3666+ue2YoryHKma4vXLiwK5cM7XCpx0wMjb+78sorg0GeeCWYnjM9vtSvX981eVFp6IwZM1xDl9RGoAcAAAAgzanpSoMGDVxZZChl8Zo3bx5syqJsmII1ZcS+/fZb+/nnn91Yvu+//z5R11966aVWvHhxe/DBB+3333+3Dz/80J544olEbaOCuMmTJ9u4cePc2EHd79y5c8PWOdPjexTcvfbaa1atWjWrUaOGpTYCPQAAAABpSvPYaW67O+64I87r27VrZ5s2bXJZOHXjVJCl5ibKiD333HN21VVXuekO5EzXZ8+e3QVdmp/voYcecoHYBx98YJUrV7bMmTO7dXLmzOkua6xgqDvvvNP69etnw4YNs0cffdSNtxsyZIibSsFzpsf3eM81tZuweGICmsXvHKNBnjpzoA9Onjx5Ir05AAAAQLKpI6TGkKmRSGqP+0LyqbtomzZt3KTqmrYhOe9nUuIYmrEAAAAAQCpRAxZNF6EmLsrmJRTkpSRKNwEAAAAglfz0009uHF+VKlVs8ODBllbI6AEAAABAKmnVqpX7S2tk9AAAAADAZwj0AAAAAMBnCPQAAAAAwGcI9AAAAADAZwj0AAAAAMBnCPQAAAAAwGcI9AAAAADAZ5hHDwAAAPCrZ/Km8ePtS9LqtWvXtk2bNtnQoUPt5ptvDrtOl+fNm2d9+/a1+++/36LN33//bU2aNDltefPmze2dd95x/964caONGDHCxo0bZxdeeKF98803abZ9BHoAAAAAImLr1q124sQJFxiFBnqrV6+2H374wbJkyWL79++Pynfn2LFjtmXLFredlSpVCi7PkSOH+//Ro0etfv36dtddd1mtWrVs5cqVabp9lG4CAAAAiJh27drZzz//7DJ7nvfee89uuukmy5UrV9i6DRo0sBIlSlipUqXsyiuvtOeee84FXKGOHz9ugwYNsssvv9wqVqxoDz74oO3b9/9nGsuUKWMffPCBtW3b1sqXL2+vvPKKW75kyRIXbJYrV84FZq+//roFAoEzbv95553ntsn7K1CggFueNWtWW7NmjT399NNunbRGoAcAAAAgYooUKWLNmjWzUaNGucvK8I0ZM8a6dOly2roqgZwzZ47NnDnTBg4caB9//LE99dRTYevceuutNnLkSHviiSfsiy++cMHeyy+/HLx+8+bN1qNHD1diOWXKFOvatatt377d6tWr57ZlwoQJ9vjjj1v//v3thRdeOKvnliFD5MItSjcBAAAARJSCuoceesgFbRrHpmxYw4YNT1tPgZhHWb0hQ4a40kgvIPv999/tq6++svnz51vNmjXdMpVVnjp1Kux+FOh16tQpePn555+3YsWK2VtvvWUxMTFWpUoV27Fjh/Xp08ceffRRy5w5c7zb3rRp07Dr9fjKCEYagR4AAACAiLr++uutW7duNn36dFe22blzZxdwxaZsnoK7ZcuWubF7KttUQHbo0CE3Nu63336zggULBoO8+DJrNWrUCLu8ePFil9ELfUyViR44cMDWrVvnGqnE58MPPwwboxeJMs24ULoJAAAAIKIyZszoMmwaW6fmJnfeeedp62zYsMEaN27sgiqVbM6aNSvY3dIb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hg1ddk9/jRo1sipVqrjrAAAAAADpbHqF3Llz2yeffGKDBw920yvExMRYxYoV3fg8AAAAAEA6nUdPSpUq5f4AIKXRgCJ5aD4BhHgmLy9Hcjyzj9cNOFdLN5csWWK9evU6bfnjjz9uS5cuTdJ9ffHFF266hosvvtjatGljK1asSPRtNb1DmTJl7Nlnn03SYwIAAACAnyUr0NN8ec2bn96yWMsefvjhRN/PxIkT7bbbbnMB3scff2xZsmSxq6++2k3TkJhJ273xgHv27EniMwAAAAAA/0pWoDd37lyrUaPGacu17Pfff0/0/SgTd8cdd9iDDz5oNWvWtNGjR9vJkyft7bffTvB2Bw4ccB0+R4wYYfny5UvOUwAAAAAA30pWoFe4cGGbP3/+acu1rECBAom6DwVrCxYssKZNmwaXZc6c2XXv1LQNCbn33ntd9rBJkybJ2HoAAAAA8LdkNWNRFq5z5842bNgwV2oZCATs119/tQceeMBdlxibN292/z///PPDluuyxgDGZ9SoUW4c4Lx58xK9vUePHnV/oTPKAwAAAIBfJSvQe/rpp23Tpk12ww03uCBPNMWCgrxnnnkmUfdx6tSp/9uATOGboKyeyjfjokYt//vf/1zGL2vWrIne3kGDBln//v0TvT4AAACiDx2Zk4eOzOemZAV6apoyZswYGzBggC1cuNAFedWrV0/SVAuFChVy/9+9e3fYcjViUWloXKZMmWL//fefCzA9//zzj61du9YmTJhga9assYwZM552uz59+ljPnj3DMnrM+QcAAADAryI2j16RIkXcbWfPnm0tW7YMLp81a1acHT2lU6dOYUGeXH/99XbllVe6LGNcQZ4o+5eUDCAApFvMG5bM1415wwAA53AzlsOHD9snn3wStuzLL7+0cuXKuSYsGrd35MiRRN/f/fffbyNHjrQ///zTlYAOHz7c1q9fb3fffXdwnd69ewcbtuTOndvNmxf6p+xinjx53L8BAAAAAEkM9N555x3XKdOzceNG69Chg1144YVubr3vv//eBg8enOj703i79u3b22WXXeamSdA4OgWSlStXDivl3LJlC+8VAAAAAKRG6abG5X344Ydh2TyNp5s0aZJrolKvXj03J15iG7JkyJDB3njjDXvhhRds7969rpxTy0LputCOmbF9++23li1btqQ8DQAAAADwtSQFeitXrrTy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dGRGtFFpvUqKE0PHPPpdf+utt+yXX3457VhJmTmdAFGF0yWXXOKy4MqA6zvhHRfpREfoCRJ9P3QChE7loHQTiaYfEQ2WP1Pd99dff20XXnihC97Gjh3rgj2VGsycOTO4jlduozOzniZNmrhOUd4PXbt27cICP1mzZo37P7XniHb169e3MWPGuMx10aJF3fdg/fr19thjj7kD1RUrVrh/iw5uc+bMaS+88II7aFXwpvFKaraiMRfaqetAWd02daAbSiXOOkgAopk+18o66IBUDYQ05lQHqNpXKKDT2DyVLlesWDH4++4duOrkh75L2o9o/6ITJKGlzdqf/Pzzz+5kChANhgwZ4j7jCdFJc+0nihUr5rLd+tx7jYU8derUcY1VdDLEkyVLFmvatKk78S633HKLG/airLhH+w2dTOFYCfrBBRLtuuuuC3Tr1s39+/jx44HZs2cHfv/998DJkyeD62zcuDGwaNGiwKlTp4LLHnvssUCNGjWCl3fs2BGIiYlxtw/VqFGjQI8ePdy/9+/fH7j44osDjRs3DsyZMyfwzTffBMqVKxe4+uqrA7Vq1eJdQ9T65ZdfAjly5FA7zMAbb7wRWLt2rVu+ZMkSt+y9994LW79+/fqBwoULBx566KHA5MmTAwcOHDjtPletWhU4//zzA9dcc03giy++CHz66aeBG264IdCgQYM41wciadeuXYG5c+cGdu/eHVymfUC/fv2Cl/XdKFWqVNjt9Puv74OnTJkygf/973+n3f+///4b2LZtm/v3zp073f5kxowZqfRsgKT5+OOPA3nz5g2cOHEi+Ps9derUwN69e8PW07L//vsveHnBggWBDBkyBP7888/gsqZNmwbuv//+sNuNGjUqUKhQoeBx1qOPPur2IV9++WVg3rx5gTZt2rjvkfY3q1ev5u07hxHoIUleeeUVF2zpx6hkyZKBsmXLBnLmzBm48sorT/sB8w54FeRVrFjR/eDox85TvXr1QP/+/cPWHzRokFs3NGjUwWzBggXdY4wfPz6wb9++wKFDh3jnELV04mPPnj2BjBkzBqZNmxZ2nYK1l19+OWzZc88953bSoTt80edcJzg869atC3Tu3Nmd6NBJl9GjRweOHTuWys8GSDyddLj99tsD+fPnD1x++eXuZN1PP/3krnv88ccDV111VXDdZcuWuf3CihUrgssmTZoUyJIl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"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The random forest classifier has the highest accuracy (43.1%) and macro F1 (0.417), but it only slightly exceeds the decision tree and the regression predictions converted to categories. The chart supports the results above that using broader categories improves on the simple baseline, but predictions remain unreliable for individual movies.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="AI-Reflections">AI Reflections<a class="anchor-link" href="#AI-Reflections">¶</a></h1>
 </div>
 </div>
@@ -9390,39 +9661,53 @@ Random forest average error: 16.20300842490843
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Question-1:">Question 1:<a class="anchor-link" href="#Question-1:">¶</a></h3><p>Prompt:</p>
+<h3 id="Question-1:">Question 1:<a class="anchor-link" href="#Question-1:">¶</a></h3><p><strong>Prompt:</strong></p>
 <p>Here is how I cleaned/transformed this data: I collected the top 60 movies and their background info from the years 2018, 2019, and 2021-2024, dropped any duplicates, removed entries with empty data, gathered reddit posts for each movie (keeping only posts from 33 to 3 days prior to release), and kept the posts whose title contained the movie's title in it using a regex, filled in six measurable features for each movie, then finally set the value of any movies without posts to 0. Could any of these steps introduce bias or remove information I need to answer my question?</p>
-<p>Response:</p>
+<p><strong>Response:</strong></p>
 <p>Yes, several steps could. I've ordered them by how much they threaten your question, with the direction of the bias where I can tell. Some points are inferences from the code and output rather than things the notebook shows directly, and I've flagged those.</p>
-<p><strong>1. Regex title matching (the biggest concern)</strong></p>
+<ol>
+<li>Regex title matching (the biggest concern)</li>
+</ol>
 <p>This measures "discussion about the movie" with systematic error that depends on the title.</p>
 <p>False positives: Because case=False, "Us" (2019) matches the ordinary pronoun in any post title containing "us". The word-boundary check only protects against matches like "bus". Other short or common titles you may have (e.g., Smile, Joker, Cats) have the same problem.
 False negatives: Reddit users abbreviate and drop punctuation. A post saying "Avengers Infinity War" won't match "Avengers: Infinity War", and "Endgame" or "TLJ" won't match the full title. Dashes also differ ("Mission: Impossible - Fallout" vs. an en dash), and "&amp;" vs. "and" breaks matches too. Long subtitled franchise titles are probably undercounted, and short common ones inflated.
 Effect: The measurement error is tied to title characteristics, which may correlate with franchise status. Random noise in a predictor weakens correlations, so it probably contributed to your weak results.</p>
-<p><strong>2. Top 60 by box office</strong></p>
+<ol start="2">
+<li>Top 60 by box office</li>
+</ol>
 <p>Range restriction: You only see movies with substantial buzz, so there is less variation in the predictor than in the real population. That attenuates correlations.
 Selection on a related outcome: Gross depends partly on reception, so poorly reviewed, low-buzz movies are less likely to make the list. Small films (often highly rated, with little Reddit discussion) are excluded entirely.
 Generalization: Your conclusions apply to wide-release hits, not to movies in general.</p>
-<p><strong>3. Dropping duplicates and missing data</strong></p>
+<ol start="3">
+<li>Dropping duplicates and missing data</li>
+</ol>
 <p>Duplicates: The drop from 360 to 348 is probably mostly December releases that appear on two years' lists. I'm inferring that, so check which 12 were removed. Dropping by title could also remove two different films that share a title.
 Missing RT scores: The 25 removed movies probably aren't random. They are likely re-releases, event cinema, or titles with few critic reviews. This is a small loss (about 7%), but it is selective. The reverse also matters: RT scores for low-review films are volatile, which adds noise to your target.
 Release dates: OMDb's "Released" date can sometimes be a festival or international date, which would shift that movie's 30-day window.</p>
-<p><strong>4. The 33-to-3-day window</strong></p>
+<ol start="4">
+<li>The 33-to-3-day window</li>
+</ol>
 <p>Avoiding the review period is a good design choice. But reactions to early screenings, festival premieres, and embargoed press reactions often appear 1–2 weeks before release, so some posts may already contain quality information. That could slightly inflate the signal. A fixed window also cuts off long campaigns for big tentpoles.</p>
-<p><strong>5. Subreddit choice and archive issues</strong></p>
+<ol start="5">
+<li>Subreddit choice and archive issues</li>
+</ol>
 <p>Two subreddits only: r/boxoffice discusses commercial performance, and franchise communities (e.g., r/marvelstudios) are excluded. That undercounts some franchise films.
 Subreddit size over time: You don't normalize for how active the subreddits were. Activity grew and shifted between 2018 and 2024, including the 2023 API blackout, so a "high" post count means different things in different years.
 Score snapshots: The median post score of 1 suggests scores were captured near posting time rather than at their final values. If so, the score features are mostly noise. This is an inference and I'm not certain about it.</p>
-<p><strong>6. Six aggregated features and zero-filling</strong></p>
+<ol start="6">
+<li>Six aggregated features and zero-filling</li>
+</ol>
 <p>Information lost: Reducing thousands of posts to six numbers discards content (sentiment, post type), timing within the window, and comment text. Your question asks about discussion, but you only measure its volume and reaction.
 Zero-filling is ambiguous: In the model, a 0 for avg_post_score or median_post_score could mean "no posts" or "posts with a score of 0". A "no posts" indicator would separate these.
 Inconsistent handling: In movie_features, only total_posts is filled with 0 at the aggregation step. total_comments stays NaN for movies with no posts, so your Q1 correlation silently drops them (dropna), while the models fill them with 0. The two analyses therefore use different sets of movies. It's worth checking how many movies have no posts and which ones they are, since title-matching failures would show up here.</p>
-<p><strong>Overall direction of bias:</strong> Most of these issues (title noise, range restriction, snapshot scores) weaken the observed relationship. So your weak result is better framed as "this particular measurement of Reddit discussion is a weak predictor" than as "Reddit discussion doesn't predict RT scores." The exception is early-reaction leakage, which could push the other way.</p>
-<p><strong>Cheap checks to strengthen the report:</strong></p>
+<p>Overall direction of bias: Most of these issues (title noise, range restriction, snapshot scores) weaken the observed relationship. So your weak result is better framed as "this particular measurement of Reddit discussion is a weak predictor" than as "Reddit discussion doesn't predict RT scores." The exception is early-reaction leakage, which could push the other way.</p>
+<p>Cheap checks to strengthen the report:</p>
 <p>Manually read a sample of matched posts for a few short-titled movies.
 List the movies with zero posts and the 25 that were dropped.
 Rerun with a looser matching rule (strip punctuation, allow subtitle-only matches).
 Handle zero-post movies consistently across Q1 and the models.</p>
+<p><strong>Advice Evaluation:</strong></p>
+<p>I believe that this advice is correct for our data; particularly I agree with sections 1 and 6 about possible issues with the regex and the feature aggregations. A regex risks getting false positives or missing relevant reddit posts, and feature aggregations risk dropping useful data. It is worth considering whether rerunning the model with a looser matching rule and assigning more features from the data would improve the accuracy of the model.</p>
 </div>
 </div>
 </div>
@@ -9433,20 +9718,26 @@ Handle zero-post movies consistently across Q1 and the models.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Question-2:">Question 2:<a class="anchor-link" href="#Question-2:">¶</a></h3><p>Prompt:</p>
+<h3 id="Question-2:">Question 2:<a class="anchor-link" href="#Question-2:">¶</a></h3><p><strong>Prompt:</strong></p>
 <p>I built a linear regression and a random forest model for this problem. What are two other techniques that could reasonably work here? For each, give a reason specific to my data why it would be a better or worse choice.</p>
-<p>Response:</p>
-<p><strong>1. Regularized linear regression (Ridge or Lasso/Elastic Net) on log-transformed features</strong></p>
+<p><strong>Response:</strong></p>
+<ol>
+<li>Regularized linear regression (Ridge or Lasso/Elastic Net) on log-transformed features</li>
+</ol>
 <p>This is a better choice for our data than plain linear regression, and probably a more honest one. It would address problems in our dataset:</p>
 <p>Overlapping features: total_posts, total_comments, avg_post_score, median_post_score and max_post_score all measure engagement and are likely highly correlated. Plain least squares can give unstable coefficients in that situation. Ridge shrinks them toward each other, and Lasso can drop redundant ones, which also tells us which features matter.
 Heavy skew: Post scores have a median of 1, a mean of about 180 and a max of 57,131, so a handful of viral posts dominate the raw features. A log transform (e.g. log1p) would keep a few movies from controlling the fit.
 Small dataset: With only 323 movies (258 in training) and a weak signal (Spearman ρ ≈ 0.23), a simple, constrained model is less likely to overfit. The tradeoff is that it still assumes fixed effects per feature, so it can't capture thresholds the way the random forest can. Since our linear model barely beat the baseline (17.56 vs. 17.83), I expect the gain to be modest. It would mainly make the result more stable and easier to interpret.</p>
-<p><strong>2. A text-based model using the content of the posts (sentiment analysis or sentence embeddings)</strong></p>
+<ol start="2">
+<li>A text-based model using the content of the posts (sentiment analysis or sentence embeddings)</li>
+</ol>
 <p>Our models only see how much people talked and how many upvotes the posts got, not what they said. This is the technique I'd expect to add the most new information:</p>
-<p><strong>What it adds:</strong> Our features can't distinguish excited anticipation from mocking skepticism. A movie with 400 posts could be a hyped release or a controversy. Running sentiment analysis on post titles (e.g., VADER) or embedding them with a pretrained model and averaging per movie would give the model a "what people think" signal that raw counts miss.
+<p>What it adds: Our features can't distinguish excited anticipation from mocking skepticism. A movie with 400 posts could be a hyped release or a controversy. Running sentiment analysis on post titles (e.g., VADER) or embedding them with a pretrained model and averaging per movie would give the model a "what people think" signal that raw counts miss.
 Why it fits: We already store title and selftext for every post, so no new data collection is needed.
 Downsides: Pre-release posts are mostly trailers, casting news and box-office speculation, so their sentiment may be about the hype rather than the quality of the film. Our title matching is also noisy (a movie called "Us" or "Joker" will pull in unrelated posts), which would add noise to the sentiment. Embeddings have hundreds of dimensions and we have only 323 movies, so we'd need to reduce dimensions or regularize heavily. A pre-built sentiment score gives one or a few features, which is safer for a dataset this small.</p>
-<p><strong>Overall:</strong> The Ridge/Lasso approach is a low-risk improvement that would likely give a small gain. The text-based approach is riskier and takes more work, but it addresses the main limitation of our current features, which is that they measure attention rather than opinion. Given that both of our models predicted close to the mean, I'd expect a richer signal to help more than a different algorithm on the same six features.</p>
+<p>Overall: The Ridge/Lasso approach is a low-risk improvement that would likely give a small gain. The text-based approach is riskier and takes more work, but it addresses the main limitation of our current features, which is that they measure attention rather than opinion. Given that both of our models predicted close to the mean, I'd expect a richer signal to help more than a different algorithm on the same six features.</p>
+<p><strong>Advice Evaluation:</strong></p>
+<p>I do not believe that either model suggested would be more appropriate for the data. The Ridge model is only compared to linear regression and not the random forest results in this response, and the complexity of implementing the text model would outweight its benefit. I do agree with Claudes's assertion that the larger issue is the strength of the data itself, as there were consistently low correlation coefficients found during the engagement vs. score comparison in exploratory data analysis.</p>
 </div>
 </div>
 </div>
@@ -9457,29 +9748,25 @@ Downsides: Pre-release posts are mostly trailers, casting news and box-office sp
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Question-3:">Question 3:<a class="anchor-link" href="#Question-3:">¶</a></h3><p>Prompt:</p>
-<p>My target variable has a minimal left-skew (evidenced by the graph) and a large standard deviation. Do I need to account for that? If so, how, and am I handling it consistently across every model I compare?</p>
-<p>Response:</p>
-<p>One note first: the notebook has no histogram of <code>rt_score</code>, only the <code>describe()</code> output, so I'm relying on those numbers. They do support a mild left skew: the mean is 65.4 and the median is 69, the quartiles are 50.5 and 84, and the range is 10 to 99.</p>
-<p><strong>Do you need to account for it?</strong></p>
-<p>Mostly no. The skew is small, and the large standard deviation (about 22) isn't a problem in itself. It sets the scale of the task: predicting the mean gives an MAE of about 17.8, so there is a lot of variance for the features to explain. The models fail because the features carry little signal, not because of the target's shape.</p>
-<ul>
-<li><strong>Linear regression:</strong> It doesn't require a normally distributed target. Its assumptions concern the residuals, and you haven't checked those. A residual plot would be a better way to justify leaving the target alone than the target histogram.</li>
-<li><strong>Random forest:</strong> Trees split on features and average the target values in each leaf, so a mildly skewed target doesn't break them.</li>
-<li><strong>Bounded target:</strong> Scores are capped at 0–100, so predictions can't sensibly go outside that range. Any transformation of the target would require back-transforming and probably clipping.</li>
-</ul>
-<p>If you wanted to address it anyway, the options are:</p>
-<ul>
-<li><strong>Transform the target:</strong> Use something like a logit of <code>rt_score/100</code>, then convert predictions back before computing MAE. This is probably overkill for skew this mild.</li>
-<li><strong>Match the loss to the metric:</strong> This is the more relevant fix. You evaluate with MAE, but linear regression and the default random forest minimize squared error, and the baseline predicts the mean, which is the squared-error optimum. For MAE, the median is the optimal constant. With a left-skewed target, the median (69) differs from the mean (65.4), so your baseline is slightly handicapped. A median baseline would likely score a bit better than 17.83, which would shrink the models' already small advantage. You could also use <code>RandomForestRegressor(criterion="absolute_error")</code>.</li>
-</ul>
-<p><strong>Am I handling it consistently across models?</strong></p>
-<p>On the target, yes, though only because nothing is done to it. All three models use the same raw <code>y_train</code>, the same split, and MAE on the original 0–100 scale, so the comparison is apples to apples. Two inconsistencies are worth acknowledging:</p>
-<ol>
-<li><strong>Loss versus metric:</strong> All three models are optimized for squared error but judged by MAE. That is consistent across them, but it doesn't match the evaluation metric.</li>
-<li><strong>Skew in the features:</strong> This is the bigger issue. Post scores and comment counts are extremely skewed (median post score 1, max 57,131), and you use them raw. Random forests are unaffected by monotonic transformations of the features, but linear regression is strongly affected, so the same skew hurts the two models unequally. That may partly explain why the random forest beat linear regression. A <code>log1p</code> transform on the count and score features would make the comparison fairer.</li>
-</ol>
-<p><strong>Bottom line:</strong> You don't need to transform the target. For the report, I'd say the skew is mild and was left untreated. I'd also acknowledge that the mean baseline isn't the MAE-optimal baseline, and that the right-skewed features, not the target, are the bigger consistency concern.</p>
+<h3 id="Question-3:">Question 3:<a class="anchor-link" href="#Question-3:">¶</a></h3><p><strong>Prompt:</strong></p>
+<p>My target variable has a minimal left-skew and a large standard deviation. Do I need to account for that? If so, how, and am I handling it consistently across every model I compare?</p>
+<p><strong>Response:</strong></p>
+<p>Do I need to account for it? Mostly no.</p>
+<p>The skew is mild. The mean RT score is about 65.4 and the median about 69, so the left tail pulls the mean down by only 3-4 points. Scores range from 10 to 99, and the quartiles (50.5, 69, 84) show a wide, fairly spread-out distribution, not a pile-up with a long tail.
+The usual fixes don't fit. A log or square-root transform corrects right skew, so it would make this worse. A reflected transform or a logit on rt_score/100 could work, but the target is bounded and mostly mid-range, so it would gain little and make predictions harder to interpret (MAE would no longer be in RT points).
+Neither model needs a normal target. Linear regression assumes roughly well-behaved residuals, not a normal target, and random forests make no distributional assumption. With 323 movies and no extreme target outliers, I don't see a strong reason to transform.
+The large SD (about 22) is a property of the problem, not a flaw. It matters for how I interpret results. It's why the baseline MAE is already about 17.8, and why an MAE of 16.2 is only a small improvement. The right comparison is against the baseline, not against zero, and that is what the report does.</p>
+<p>Where it does matter:</p>
+<p>The baseline. The baseline predicts the training mean, but MAE is minimized by the median. With a left skew the median is higher (about 69 vs. 65), so a median baseline would likely score a bit lower than 17.83. That would shrink the random forest's apparent 1.6-point advantage, and the models might look even weaker. I haven't run it, but it's a quick check and a fairer benchmark.
+Reporting metrics. MAE alone doesn't show how much of the variance is explained. Adding R² or RMSE on the test set (or reporting MAE as a percentage improvement over baseline) would put the large SD in context. RMSE would also penalize the large misses at the extremes that the visualization highlights.
+Regression to the mean. Both models predict close to the average, overpredicting low-rated movies and underpredicting high-rated ones. That's expected when the signal is weak (ρ ≈ 0.23) and the spread is wide, so it reflects weak features more than a skew problem.
+The distribution was never shown. We said we would look at the RT distribution but only printed describe(). A histogram would let us justify "mild skew" instead of inferring it from the mean and median.</p>
+<p>Am I handling it consistently across models? Yes, with one caveat.</p>
+<p>All three predictors (baseline, linear regression, random forest) use the same untransformed rt_score, the same train/test split (random_state=0), and the same MAE metric on the same 65 test movies. The comparison is apples to apples, and no model gets a transformed target that would make errors incomparable.
+The caveat is that the baseline uses the mean instead of the median (point 1), which slightly favors the models. Separately, the EDA handles skew differently by test: Spearman for comments vs. RT (rank-based, robust to skew), but an ordinary linear regression for comments vs. post score, where the heavy right skew in both variables likely inflates R². That test is about posts, not the target, so it doesn't affect the model comparison, but it's an inconsistency in how skew is handled across the report.</p>
+<p>If I changed the target handling at all, I'd keep it raw, switch to a median baseline, add RMSE/R², and use cross-validation. With only 65 test movies, one split makes small gaps hard to trust.</p>
+<p><strong>Advice Evaluation:</strong></p>
+<p>I agree with the advice given by Claude. Although there is a lot of variance in the data, it all falls within a bounded range and the models chosen do not require a normal distribution.</p>
 </div>
 </div>
 </div>
@@ -9490,9 +9777,22 @@ Downsides: Pre-release posts are mostly trailers, casting news and box-office sp
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Insights-and-Conclusions">Insights and Conclusions<a class="anchor-link" href="#Insights-and-Conclusions">¶</a></h1><p>Knowing how much people talk about a movie on Reddit before it comes out helped us predict its Rotten Tomatoes critics score very slightly. For the 65 movies in our testing set, the random forest missed the actual score by 16.20 points on average, compared with 17.83 points if we guessed the same score for every movie. An improvement of 1.6 points at least means that Reddit activity has a little predictive information. However, an average error of ~16 points makes it hard to rely on the random forest model when the rating of a movie depends on such a narrow range of scores.</p>
+<h3 id="Advice-that-would-change-our-analysis">Advice that would change our analysis<a class="anchor-link" href="#Advice-that-would-change-our-analysis">¶</a></h3><p>For advice that would change our analysis in the future, I think Question 1 provides the most useful improvements to our work. We asked how our methods for data cleaning and transformation could potentially introduce bias. Claude pointed out that using regex for matching Reddit posts by movie title could return unrelated posts for short titles like <em>Us</em>, and miss posts that abbreviate a title. I agree with this note since those matches are what determine the features used by our regression and classification models. If we revised the analysis, I would review matches for ambiguous titles, correct the matching rules, and then rerun the models.</p>
+<h3 id="Advice-we-did-not-follow">Advice we did not follow<a class="anchor-link" href="#Advice-we-did-not-follow">¶</a></h3><p>The one response that I disagreed with was that of Question 2, which asks for two other techniques that could work with our data. Claude suggested implementing regularized regression with transformed features and a model using the text of Reddit posts. I think the text-model recommendation feels incomplete since our title-matching errors would also affect that model, and pre-release posts about trailers or casting may not reflect how critics eventually rate a movie. I think regularized regression could improve the stability of existing features, but it wouldn't help with the same data-quality problems. We ultimately didn't add either technique because we wanted to evaluate the limits of our data we had collected before working towards a more complex model.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h1 id="Insights-and-Conclusions">Insights and Conclusions<a class="anchor-link" href="#Insights-and-Conclusions">¶</a></h1><p>Knowing how much people talk about a movie on Reddit before it comes out helped us predict its Rotten Tomatoes critics score very slightly. For the 65 movies in our testing set, the random forest missed the actual score by 16.20 points on average, compared with 17.83 points if we guessed the same score for every movie. This improvement of 1.62 points over the mean baseline suggests that there is a weak predictive signal from this test split on Reddit activity. However, an average error of about 16 points is still too large to generally acheive precise predictions of individual movies.</p>
+<p>We also tested whether Reddit activity could predict a broad rating category instead of an exact score. The random forest classifier correctly classified 43.1% of test movies, compared with 32.3% for a simple baseline and 40.0% when we converted our regression predictions into categories. The classifier therefore added only a small improvement. Its much higher training accuracy also suggests overfitting, so the classification results support our overall finding that these Reddit features are weak predictors of critics' ratings.</p>
 <p>One takeaway is that a movie can attract loads of attention from the mass without giving a clear picture of how critics will rate the film. Movies with more pre-release comments tended to score slightly higher, but the relationship was weak in our Spearman rank correlation test. The models also tended to guess too high for poorly rated films and too low for highly rated ones. This means that a reddit thread with high engagement could reflect excitement, skepticism, or both but not necessarily one. Our engagement metric we used only counts that activity without distinguishing which one it is. Our study also looked at only popular releases and two movie-related subreddits, a thin slice of overall movie discussion on the internet.</p>
-<p>If we were to continue this project, we would train our models on earlier releases and test on later ones (before 2018 and after 2024) to see if the model holds when predicting movies that come out after the training period. We could also ask a research question that better fits betting on prediction-market as we anticipated in our introduction section such as "Can pre-release Reddit activity help estimate the probability that a movie’s Rotten Tomatoes critics score will reach, say, 60%?". With this information, we could compare our model's probabilities with current ones (established by platforms like Kalshi and Polymarket) to see which one performed closer.</p>
+<p>If we were to continue this project, we could train our models on earlier movies in our sample and test on later ones (before 2018 and after 2024) to see if the model holds when predicting movies that come out after the training period. We could also ask a research question that better fits betting on prediction-market as we anticipated in our introduction section such as "Can pre-release Reddit activity help estimate the probability that a movie’s Rotten Tomatoes critics score will reach, say, 60%?". With this information, we could compare our model's probabilities with current ones (established by platforms like Kalshi and Polymarket) to see which one performed closer.</p>
 <p>Additionally, in the future we can go beyond just analytics of Reddit and look more into the actual text content of what people are saying on Reddit. If we were to use an embedding model (e.g. SentenceTransformers) to convert the text to a numerical input for these machine learning models, we probably would have improved predictive power on top of the existing analytics.</p>
 </div>
 </div>
